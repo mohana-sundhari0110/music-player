@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Music Player</title>
+    <style>
+        /* 1. Global Setup */
+        :root {
+            --primary: #ff4757;
+            --bg-gradient: linear-gradient(135deg, #1e272e, #485460);
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: var(--bg-gradient);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+
+        /* 2. Player Container */
+        .player-card {
+            width: 320px;
+            padding: 30px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        /* 3. Album Art Section */
+        .album-art {
+            width: 240px;
+            height: 240px;
+            margin: 0 auto 25px;
+            border-radius: 20px;
+            background: url('https://via.placeholder.com/300') center/cover;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .album-art:hover {
+            transform: scale(1.05);
+        }
+
+        /* 4. Text Info */
+        h2 { margin: 10px 0 5px; font-size: 1.4rem; }
+        p { margin: 0; color: #ced4da; font-size: 0.9rem; margin-bottom: 25px; }
+
+        /* 5. Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .progress-fill {
+            width: 45%; /* Static progress for UI */
+            height: 100%;
+            background: var(--primary);
+            border-radius: 10px;
+            position: relative;
+        }
+
+        /* The handle/knob */
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: -4px;
+            width: 14px;
+            height: 14px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* 6. Controls Section */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover { color: var(--primary); transform: scale(1.1); }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+
+        .play-btn:hover {
+            background: #ff6b81;
+            transform: scale(1.05);
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="player-card">
+        <div class="album-art"></div>
+
+        <div class="song-info">
+            <h2>Midnight City</h2>
+            <p>M83 — Hurry Up, We're Dreaming</p>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-fill"></div>
+        </div>
+
+        <div class="controls">
+            <button class="btn">⏮</button>
+            <button class="btn play-btn">▶</button>
+            <button class="btn">⏭</button>
+        </div>
+    </div>
+
+</body>
+</html>
